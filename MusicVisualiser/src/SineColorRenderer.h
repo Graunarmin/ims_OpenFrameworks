@@ -17,13 +17,15 @@ class SineColorRenderer : public VisualizationRenderer
 		void setup(std::string name, float &mainGuiHeight) override;
 		void draw() override;
 		
-		ofParameter<float> amplitude;
-		ofParameter<float> distance;
 		ofParameter<int> numberOfRibbons;
 		ofParameter<int> ribbonStart;
+		ofParameter<float> distance;
+		ofParameter<float> amplitude;
+		ofParameter<float> colorModifierRed;
+		ofParameter<float> colorModifierBlue;
+		ofParameter<float> colorModifierGreen;
 		
-	// Optional: Add modifiers for color (rgb) and a reset button
+		ofxButton ResetButton;
 	
-protected:
-	void DrawGui() override;
+	void Reset() override;
 };

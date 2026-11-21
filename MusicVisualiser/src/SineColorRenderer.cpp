@@ -12,10 +12,13 @@ void SineColorRenderer::setup(std::string name, float &mainGuiHeight)
 {
 	VisualizationRenderer::setup(name, mainGuiHeight);
 	
-	parameters.add(amplitude.set("Amplitude", 100, 1, 400));
-	parameters.add(distance.set("Distance", 50, 0, 500));
 	parameters.add(numberOfRibbons.set("Ribbons", 3, 1, 15));
 	parameters.add(ribbonStart.set("Start at", -1, -15, 0));
+	parameters.add(distance.set("Distance", 100, 0, 500));
+	parameters.add(amplitude.set("Amplitude", 100, 1, 400));
+	parameters.add(colorModifierRed.set("Red Modifier", 1, 0.001, 2));
+	parameters.add(colorModifierBlue.set("Blue Modifier", 1, 0.001, 2));
+	parameters.add(colorModifierGreen.set("Green Modifier", 1, 0.001, 2));
 	
 }
 
@@ -38,13 +41,10 @@ void SineColorRenderer::draw()
 			
 			for (int i = 0; i < circlesPerBand; i++)
 			{
-				ofSetColor(127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.01) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.011) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.012) + time));
+				ofSetColor(127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierRed + 0.01) + time),
+						   127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierBlue + 0.011) + time),
+						   127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierGreen + 0.012) + time));
 				
-				//live changes: how many ribbons (x), x starting point, amplitude, distance
-				//int amplitude = 100;
-				//int distance = 200;
 				ofDrawCircle(ofGetWidth()/2 + amplitude * ribbon * sin((p + i) * 0.01 + time) + ribbon * distance,
 							 (p + i),
 							 50 + 30 * sin((p + i) * 0.005 + time + ribbon));
@@ -55,5 +55,15 @@ void SineColorRenderer::draw()
 	}
 }
 
-void SineColorRenderer::DrawGui(){}
-
+void SineColorRenderer::Reset()
+{
+	VisualizationRenderer::Reset();
+	
+	numberOfRibbons = 3;
+	ribbonStart = -1;
+	distance = 100;
+	amplitude = 100;
+	colorModifierRed = 1;
+	colorModifierBlue = 1;
+	colorModifierGreen = 1;
+}

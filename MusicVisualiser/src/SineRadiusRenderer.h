@@ -18,7 +18,7 @@ public:
 	void draw() override;
 	
 	ofParameter<float> radiusModifier;
+	ofxButton ResetButton;
 	
-protected:
-	void DrawGui() override;
+	void Reset() override;
 };

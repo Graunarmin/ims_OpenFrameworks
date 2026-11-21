@@ -21,6 +21,7 @@ class WheelRenderer : public VisualizationRenderer
 		ofParameter<int> barWidth;
 		ofParameter<int> barLength;
 	
-	protected:
-	void DrawGui() override;
+		ofxButton ResetButton;
+	
+	void Reset() override;
 };

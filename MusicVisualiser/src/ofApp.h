@@ -43,9 +43,6 @@ class ofApp : public ofBaseApp{
 		void PlaySampleAt(int index);
 		void DrawProgressBars();
 		void WriteHelpText();
-		void DrawFrequencyWheel();
-		void DrawSineWaveRadiusSpectrum();
-		void DrawSineWaveColorSpectrum();
 		void FadeOutBackground();
 		
 		//void RemoveOldGuiParamaters();
@@ -94,12 +91,14 @@ class ofApp : public ofBaseApp{
 		/// \brief Calls PlaySampleAt() with the given number - 1.
 		/// Callback function for selections via RemoteControl (via OSC).
 		void OnSampleTrackSelected(int &buttonNumber);
+	
+		void OnWheelReset();
+		void OnSineColorReset();
+		void OnSineRadiusReset();
 			
 		float m_currentTime;
 		int m_totalSampleCount;
 		int m_visualizationIndex;
-		//int m_previousVisu;
-		//bool m_visuGuiUpdated;
 		
 		std::vector<ofSoundPlayer> m_samples;
 		std::string m_samplePath;

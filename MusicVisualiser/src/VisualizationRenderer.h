@@ -8,6 +8,7 @@
 #pragma once
 #include "ofMain.h"
 #include "ofParameter.h"
+#include "ofxGui.h"
 
 class VisualizationRenderer
 {
@@ -20,7 +21,6 @@ public:
 	ofParameterGroup parameters;
 	ofParameter<int> bandsToGet;
 	
-protected:
-	virtual void DrawGui();
+	virtual void Reset();
 	
 };

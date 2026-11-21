@@ -39,7 +39,9 @@ void WheelRenderer::draw()
 	}
 }
 
-void WheelRenderer::DrawGui()
+void WheelRenderer::Reset()
 {
-	//panel.draw();
+	VisualizationRenderer::Reset();
+	barWidth = 40;
+	barLength = 400;
 }

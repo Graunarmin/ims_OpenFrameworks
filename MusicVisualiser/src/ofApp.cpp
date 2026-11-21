@@ -72,29 +72,28 @@ void ofApp::setup()
 	rendererWheel.setup("Spectrum Wheel", guiHeight);
 	wheelPanel.setup("Visualization Settings", "settings.xml", 10, guiHeight + 20);
 	wheelPanel.add(rendererWheel.parameters);
+	wheelPanel.add(rendererWheel.ResetButton.setup("Reset"));
+	rendererWheel.ResetButton.addListener(this, &ofApp::OnWheelReset);
 	
 	rendererRadius = SineRadiusRenderer();
 	rendererRadius.setup("Sine Wave - Radius", guiHeight);
 	sineRadiusPanel.setup("Visualization Settings", "settings.xml", 10, guiHeight + 20);
 	sineRadiusPanel.add(rendererRadius.parameters);
+	sineRadiusPanel.add(rendererRadius.ResetButton.setup("Reset"));
+	rendererRadius.ResetButton.addListener(this, &ofApp::OnSineRadiusReset);
 	
 	rendererColor = SineColorRenderer();
 	rendererColor.setup("Sine Wave – Color", guiHeight);
 	sineColorPanel.setup("Visualization Settings", "settings.xml", 10, guiHeight + 20);
 	sineColorPanel.add(rendererColor.parameters);
-	
-	//parameters.setName("Visualization Settings");
-	//parameters.add(rendererWheel.parameters);
-	//parameters.add(rendererColor.parameters);
-	//parameters.add(rendererRadius.parameters);
-	//gui.add(parameters);
-	
+	sineColorPanel.add(rendererColor.ResetButton.setup("Reset"));
+	rendererColor.ResetButton.addListener(this, &ofApp::OnSineColorReset);
+
 	// TODO: Add Listeners to other parameters so we can notify TouchOSC!
 	visuStylesDropdown -> addListener(this, &ofApp::OnGuiVisuStyleChanged);
 	
-	
-	
 }
+
 
 //--------------------------------------------------------------
 // update() is always called before draw() so ... every frame I guess?
@@ -171,6 +170,10 @@ void ofApp::exit()
 	ofRemoveListener(controller.OnVisuStyleChanged, this, &ofApp::UpdateVisuStyleTo);
 
 	visuStylesDropdown -> removeListener(this, &ofApp::OnGuiVisuStyleChanged);
+	
+	rendererWheel.ResetButton.removeListener(this, &ofApp::OnWheelReset);
+	rendererRadius.ResetButton.removeListener(this, &ofApp::OnSineRadiusReset);
+	rendererColor.ResetButton.removeListener(this, &ofApp::OnSineColorReset);
 	
 	std::cout << "Exiting Application" << std::endl;
 }
@@ -314,8 +317,6 @@ void ofApp::NotifyOscOnPanChange(float &newPan)
 // ---- VISUALIZATION ----
 void ofApp::UpdateVisuStyleTo(int &index)
 {
-	//m_previousVisu = m_visualizationIndex;
-	//m_visuGuiUpdated = false;
 	m_visualizationIndex = index;
 	if(index == 1 || index == 2){
 		ofSetBackgroundAuto(true);
@@ -341,163 +342,23 @@ void ofApp::OnGuiVisuStyleChanged(int &index)
 void ofApp::FadeOutBackground()
 {
 	ofSetColor(0, 0, 0, 38);
-	//ofFill();
 	ofDrawRectangle(0, 0, ofGetWidth(), ofGetHeight());
 }
 
-void ofApp::DrawFrequencyWheel()
+void ofApp::OnWheelReset()
 {
-	/*float bandsToGet = 512;
-	//float exactBarWidth = (2 * acos(0.0) * 50) / bandsToGet;
-	float barWidth = 40;
-	int barLength = 400;
-	
-	auto val = ofSoundGetSpectrum(bandsToGet);
-	
-	for(int i = 0; i < bandsToGet; i++)
-	{
-		ofPushMatrix();
-		ofTranslate(ofGetWidth()/2, ofGetHeight()/2); // translate the origin to the middle of the window
-		ofRotateDeg(360/bandsToGet * i); // rotate around the (newly set) origin
-		
-		ofColor drawingColor;
-		drawingColor.setHsb(255/bandsToGet * i, 255, 255, 50);
-		ofSetColor(drawingColor);
-		ofDrawRectangle(50, -barWidth/2, val[i] * barLength, barWidth/2);
-		
-		ofPopMatrix();
-	}*/
+	rendererWheel.Reset();
 }
 
-void ofApp::DrawSineWaveRadiusSpectrum()
+void ofApp::OnSineRadiusReset()
 {
-	/*float time = ofGetElapsedTimef();
-	int bandsToGet = 512;
-	auto val = ofSoundGetSpectrum(bandsToGet);
-	auto screenHeight = ofGetHeight();
-	
-	int circlesPerBand = glm::ceil(screenHeight/bandsToGet) + 1;
-	bool evenNumberOfCircles = circlesPerBand % 2 == 0;
-	int halfTheCircles = glm::floor(circlesPerBand/2);
-	int stepsToMiddle = glm::ceil(circlesPerBand / 2);
-	
-	int bandCounter = 0;
-	
-	for(int ribbon = 0; ribbon < 1; ribbon++)
-	{
-		for(int p = 0; p < screenHeight; p += circlesPerBand)
-		{
-			auto shiftedIndex = (bandCounter - bandsToGet/5) % bandsToGet;
-			
-			for (int i = 0; i < circlesPerBand; i++)
-			{
-				ofSetColor(127 + 127 * sin((p+i) * 0.02 + time + ribbon),
-						   127 + 127 * sin((p+i) * 0.021 + time + ribbon),
-						   127 + 127 * sin((p+i) * 0.022 + time + ribbon));
-				
-				// Interpolation between the radii so the change is a bit smoother
-				float lerpedRadius;
-				
-				if(!evenNumberOfCircles)
-				{
-					float step = ((i % stepsToMiddle) + 1) / stepsToMiddle;
-					if(i < halfTheCircles)
-					{
-						lerpedRadius = ofLerp(val[shiftedIndex-1], val[shiftedIndex], step);
-					}
-					else if(i > halfTheCircles)
-					{
-						lerpedRadius = ofLerp(val[shiftedIndex], val[shiftedIndex + 1], step);
-					}
-					else
-					{
-						lerpedRadius = val[shiftedIndex];
-					}
-				}
-				else
-				{
-					if(i < halfTheCircles -1)
-					{
-						lerpedRadius = ofLerp(val[shiftedIndex - 1], val[shiftedIndex], (i+1) / stepsToMiddle);
-					}
-					else if(i > halfTheCircles + 1)
-					{
-						lerpedRadius = ofLerp(val[shiftedIndex], val[shiftedIndex + 1], (i % stepsToMiddle) / stepsToMiddle);
-					}
-					else
-					{
-						lerpedRadius = val[shiftedIndex];
-					}
-				}
-				
-				int amplitude = 100;
-				int distance = 200;
-				ofDrawCircle(ofGetWidth()/2 + amplitude * sin((p + i) * 0.01 + time) + ribbon * distance,
-							 (p + i),
-							 50 + 20 * sin((lerpedRadius * bandCounter + bandCounter) * 0.2 + time + ribbon));
-			}
-			bandCounter += 1;
-		}
-	}*/
+	rendererRadius.Reset();
 }
 
-void ofApp::DrawSineWaveColorSpectrum()
+void ofApp::OnSineColorReset()
 {
-	/*float time = ofGetElapsedTimef();
-	int bandsToGet = 512;
-	auto val = ofSoundGetSpectrum(bandsToGet);
-	auto screenHeight = ofGetHeight();
-	
-	int circlesPerBand = glm::ceil(screenHeight/bandsToGet) + 1;
-	
-	int bandCounter = 0;
-	
-	for(int ribbon = -2; ribbon < 3; ribbon++)
-	{
-		for(int p = 0; p < screenHeight; p += circlesPerBand)
-		{
-			//shifting the index so the lower frequencys are not cut off at the top but are rather starting around 1/4 of the screen height (from the top down)
-			auto shiftedIndex = (bandCounter - bandsToGet/4) % bandsToGet;
-			
-			for (int i = 0; i < circlesPerBand; i++)
-			{
-				ofSetColor(127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.01) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.011) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] + 0.012) + time));
-				
-				//live changes: how many ribbons (x), x starting point, amplitude, distance
-				int amplitude = 100;
-				int distance = 200;
-				ofDrawCircle(ofGetWidth()/2 + amplitude * ribbon * sin((p + i) * 0.01 + time) + ribbon * distance,
-							 (p + i),
-							 50 + 30 * sin((p + i) * 0.005 + time + ribbon));
-				
-			}
-			bandCounter += 1;
-		}
-	}*/
+	rendererColor.Reset();
 }
-
-/*void ofApp::RemoveOldGuiParamaters()
-{
-	if(m_previousVisu != -1)
-	{
-		
-		if(m_previousVisu == 0 && m_visualizationIndex != 0)
-		{
-			parameters.remove(rendererWheel.parameters);
-		}
-		else if (m_previousVisu == 1 && m_visualizationIndex != 1)
-		{
-			parameters.remove(rendererRadius.parameters);
-		}
-		else if(m_previousVisu == 2 && m_visualizationIndex != 2)
-		{
-			parameters.remove(rendererColor.parameters);
-		}
-		m_previousVisu = -1;
-	}
-}*/
 
 
 //---------------- OF EVENTS -------------------

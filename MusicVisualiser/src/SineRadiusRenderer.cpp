@@ -12,10 +12,10 @@ void SineRadiusRenderer::setup(std::string name, float &mainGuiHeight)
 {
 	VisualizationRenderer::setup(name, mainGuiHeight);
 	
-	parameters.add(amplitude.set("Amplitude", 100, 1, 400));
-	parameters.add(distance.set("Distance", 50, 0, 500));
 	parameters.add(numberOfRibbons.set("Ribbons", 1, 1, 11));
 	parameters.add(ribbonStart.set("Start at", 0, -11, 0));
+	parameters.add(distance.set("Distance", 50, 0, 500));
+	parameters.add(amplitude.set("Amplitude", 100, 1, 400));
 	parameters.add(radiusModifier.set("Radius", 0.2, 0, 1));
 	
 }
@@ -33,10 +33,11 @@ void SineRadiusRenderer::draw()
 	
 	int bandCounter = 0;
 	
-	for(int ribbon = ribbonStart; ribbon < (numberOfRibbons - ribbonStart); ribbon++)
+	for(int ribbon = ribbonStart; ribbon < (numberOfRibbons + ribbonStart); ribbon++)
 	{
 		for(int p = 0; p < screenHeight; p += circlesPerBand)
 		{
+			//shifting the index so the lower frequencys are not cut off at the top but are rather starting around 1/5 of the screen height (from the top down)
 			auto shiftedIndex = (bandCounter - bandsToGet/5) % bandsToGet;
 			
 			for (int i = 0; i < circlesPerBand; i++)
@@ -79,9 +80,8 @@ void SineRadiusRenderer::draw()
 						lerpedRadius = val[shiftedIndex];
 					}
 				}
-				
 			
-				ofDrawCircle(ofGetWidth()/2 + amplitude * sin((p + i) * 0.01 + time) + ribbon * distance,
+				ofDrawCircle(ofGetWidth()/2 + amplitude * sin((p + i) * 0.01 + time + ribbon) + (ribbon + 1) * distance,
 							 (p + i),
 							 50 + 20 * sin((lerpedRadius * bandCounter + bandCounter) * radiusModifier + time + ribbon));
 			}
@@ -90,4 +90,12 @@ void SineRadiusRenderer::draw()
 	}
 }
 
-void SineRadiusRenderer::DrawGui(){}
+void SineRadiusRenderer::Reset()
+{
+	VisualizationRenderer::Reset();
+	numberOfRibbons = 1;
+	ribbonStart = 0;
+	distance = 50;
+	amplitude = 100;
+	radiusModifier = 0.2;
+}
