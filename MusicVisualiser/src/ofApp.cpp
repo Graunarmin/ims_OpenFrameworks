@@ -17,9 +17,7 @@ void ofApp::setup()
 	m_sampleSpeed = 1;
 	m_samplePan = 0;
 	LoadSamples();
-	
-	
-	
+
 	m_showProgress = true;
 	m_showHelp = true;
 	m_showGui = true;
@@ -42,9 +40,8 @@ void ofApp::setup()
 	ofEnableAlphaBlending(); //on by default?
 	ofBackground(0, 0, 0);
 	
+	// ---- OSC REMOTE CONTROL ----
 	controller = RemoteControl();
-	
-	
 	
 	ofAddListener(controller.OnSpeedChanged, this, &ofApp::UpdateSpeedTo);
 	ofAddListener(controller.OnPanChanged, this, &ofApp::UpdatePanTo);
@@ -52,7 +49,9 @@ void ofApp::setup()
 	ofAddListener(controller.OnNewSampleSelected, this, &ofApp::OnSampleTrackSelected);
 	ofAddListener(controller.OnVisuStyleChanged, this, &ofApp::UpdateVisuStyleTo);
 	
+	// ---- GUI SETUP ----
 	gui.setup("Sound Settings");
+	
 	gui.add(m_autoPlayOn.setup("Autoplay", true));
 	gui.add(m_samplePan.set("Pan",0, -1, 1));
 	gui.add(m_sampleSpeed.set("Speed", 1, 0.1, 2));
@@ -66,6 +65,16 @@ void ofApp::setup()
 	gui.add(visuStylesDropdown.get());
 	visuStylesDropdown -> setSelectedValueByIndex(m_visualizationIndex, false);
 	
+	gui.add(ResetButton.setup("Reset"));
+	
+	// TODO: Add Listeners to other parameters so we can notify TouchOSC
+	m_autoPlayOn.addListener(this, &ofApp::NotifyOscOnAutoplayChange);
+	m_samplePan.addListener(this, &ofApp::NotifyOscOnPanChange);
+	m_sampleSpeed.addListener(this, &ofApp::NotifyOscOnSpeedChange);
+	visuStylesDropdown -> addListener(this, &ofApp::OnGuiVisuStyleChanged);
+	ResetButton.addListener(this, &ofApp::OnSettingsReset);
+	
+	// Sub-Panels for the visualizations
 	float guiHeight = gui.getHeight();
 	
 	rendererWheel = WheelRenderer();
@@ -89,9 +98,6 @@ void ofApp::setup()
 	sineColorPanel.add(rendererColor.ResetButton.setup("Reset"));
 	rendererColor.ResetButton.addListener(this, &ofApp::OnSineColorReset);
 
-	// TODO: Add Listeners to other parameters so we can notify TouchOSC!
-	visuStylesDropdown -> addListener(this, &ofApp::OnGuiVisuStyleChanged);
-	
 }
 
 
@@ -168,8 +174,12 @@ void ofApp::exit()
 	ofRemoveListener(controller.OnAutoPlayChanged, this, &ofApp::UpdateAutoPlayTo);
 	ofRemoveListener(controller.OnNewSampleSelected, this, &ofApp::OnSampleTrackSelected);
 	ofRemoveListener(controller.OnVisuStyleChanged, this, &ofApp::UpdateVisuStyleTo);
-
+	
+	m_autoPlayOn.removeListener(this, &ofApp::NotifyOscOnAutoplayChange);
+	m_samplePan.removeListener(this, &ofApp::NotifyOscOnPanChange);
+	m_sampleSpeed.removeListener(this, &ofApp::NotifyOscOnSpeedChange);
 	visuStylesDropdown -> removeListener(this, &ofApp::OnGuiVisuStyleChanged);
+	ResetButton.removeListener(this, &ofApp::OnSettingsReset);
 	
 	rendererWheel.ResetButton.removeListener(this, &ofApp::OnWheelReset);
 	rendererRadius.ResetButton.removeListener(this, &ofApp::OnSineRadiusReset);
@@ -281,6 +291,11 @@ void ofApp::ToggleAutoPlay()
 	controller.SendAutoPlayChangeFeedback(m_autoPlayOn);
 }
 
+void ofApp::NotifyOscOnAutoplayChange(bool &newValue)
+{
+	controller.SendAutoPlayChangeFeedback(m_autoPlayOn);
+}
+
 // ---- SPEED ----
 void ofApp::UpdateSpeedBy(float amount)
 {
@@ -289,11 +304,12 @@ void ofApp::UpdateSpeedBy(float amount)
 }
 void ofApp::UpdateSpeedTo(float &newSpeed)
 {
-	m_sampleSpeed = newSpeed;
+	m_sampleSpeed = glm::round(newSpeed*10)/10;
 }
 
 void ofApp::NotifyOscOnSpeedChange(float &newSpeed)
 {
+	// the gui directly changes the speed value m_sampleSpeed, so in this case, we don't need to update it.
 	controller.SendSpeedChangeFeedback(m_sampleSpeed);
 }
 
@@ -306,7 +322,7 @@ void ofApp::UpdatePanBy(float amount)
 }
 void ofApp::UpdatePanTo(float &newPan)
 {
-	m_samplePan = newPan;
+	m_samplePan = glm::round(newPan*10)/10;
 }
 
 void ofApp::NotifyOscOnPanChange(float &newPan)
@@ -343,6 +359,17 @@ void ofApp::FadeOutBackground()
 {
 	ofSetColor(0, 0, 0, 38);
 	ofDrawRectangle(0, 0, ofGetWidth(), ofGetHeight());
+}
+
+void ofApp::OnSettingsReset()
+{
+	float pan = 0;
+	UpdatePanTo(pan);
+	NotifyOscOnPanChange(pan);
+	
+	float speed = 1;
+	UpdateSpeedTo(speed);
+	NotifyOscOnSpeedChange(speed);
 }
 
 void ofApp::OnWheelReset()

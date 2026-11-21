@@ -83,6 +83,7 @@ void RemoteControl::SendSpeedChangeFeedback(float speedValue)
 	feedbackMessage.addFloatArg(speedValue);
 	feedbackMessage.setAddress("/mv-updated/speed");
 	sender.sendMessage(feedbackMessage);
+	std::cout << "Sending feedback about new SPEED via osc" << std::endl;
 }
 
 void RemoteControl::SendPanChangeFeedback(float panValue)
@@ -92,6 +93,7 @@ void RemoteControl::SendPanChangeFeedback(float panValue)
 	feedbackMessage.addFloatArg(panValue);
 	feedbackMessage.setAddress("/mv-updated/pan");
 	sender.sendMessage(feedbackMessage);
+	std::cout << "Sending feedback about new PAN via osc" << std::endl;
 }
 
 void RemoteControl::SendAutoPlayChangeFeedback(bool autoPlayValue)
@@ -101,6 +103,7 @@ void RemoteControl::SendAutoPlayChangeFeedback(bool autoPlayValue)
 	feedbackMessage.addFloatArg(autoPlayValue);
 	feedbackMessage.setAddress("/mv-updated/auto-play");
 	sender.sendMessage(feedbackMessage);
+	std::cout << "Sending feedback about new AUTOPLAY via osc" << std::endl;
 }
 
 void RemoteControl::SendVisuChangeFeedback(int visuIndex)

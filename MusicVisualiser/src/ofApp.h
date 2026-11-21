@@ -71,7 +71,7 @@ class ofApp : public ofBaseApp{
 		/// Callback function for gui changes concerning pan, to update the osc-interface.
 		void NotifyOscOnPanChange(float &newPan);
 	
-		/// \brief Sets the index of the visualization to the given index and also updates the gui respectively.
+		/// \brief Sets the index of the visualization to the given index
 		void UpdateVisuStyleTo(int &index);
 	
 		/// \brief Calls UpdateVisuStyleTo() and additionaly sends an update to the remote control, to update the osc-interface.
@@ -87,14 +87,18 @@ class ofApp : public ofBaseApp{
 		/// \brief Sets autoplay to the given value.
 		/// Callback function for changes from RemoteControl (via OSC).
 		void UpdateAutoPlayTo(bool &newValue);
+	
+		void NotifyOscOnAutoplayChange(bool &newValue);
 
 		/// \brief Calls PlaySampleAt() with the given number - 1.
 		/// Callback function for selections via RemoteControl (via OSC).
 		void OnSampleTrackSelected(int &buttonNumber);
 	
+		void OnSettingsReset();
 		void OnWheelReset();
 		void OnSineColorReset();
 		void OnSineRadiusReset();
+	
 			
 		float m_currentTime;
 		int m_totalSampleCount;
@@ -120,6 +124,7 @@ class ofApp : public ofBaseApp{
 		ofxPanel sineColorPanel;
 		ofParameterGroup parameters;
 		std::unique_ptr<ofxIntDropdown> visuStylesDropdown;
+		ofxButton ResetButton;
 			
 		RemoteControl controller;
 		WheelRenderer rendererWheel;
