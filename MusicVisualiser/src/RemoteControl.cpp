@@ -15,9 +15,12 @@ RemoteControl::RemoteControl()
 	message.setAddress("/mv");
 }
 
-void RemoteControl::Setup()
+void RemoteControl::Setup(bool autoplayDefault, float speedDefault, float panDefault, int visDefault)
 {
-	
+	SendSpeedChangeFeedback(speedDefault);
+	SendPanChangeFeedback(panDefault);
+	SendAutoPlayChangeFeedback(autoplayDefault);
+	SendVisuChangeFeedback(visDefault);
 }
 
 void RemoteControl::Update()

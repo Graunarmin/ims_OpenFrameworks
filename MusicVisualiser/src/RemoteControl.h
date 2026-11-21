@@ -14,7 +14,7 @@ class RemoteControl
 public:
 	RemoteControl();
 	
-	void Setup();
+	void Setup(bool autoplayDefault, float speedDefault, float panDefault, int visDefault);
 	void Update();
 	
 	ofEvent<float> OnSpeedChanged;

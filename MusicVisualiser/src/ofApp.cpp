@@ -42,6 +42,7 @@ void ofApp::setup()
 	
 	// ---- OSC REMOTE CONTROL ----
 	controller = RemoteControl();
+	controller.Setup(m_autoPlayOn, m_sampleSpeed, m_samplePan, m_visualizationIndex);
 	
 	ofAddListener(controller.OnSpeedChanged, this, &ofApp::UpdateSpeedTo);
 	ofAddListener(controller.OnPanChanged, this, &ofApp::UpdatePanTo);
@@ -51,6 +52,7 @@ void ofApp::setup()
 	
 	// ---- GUI SETUP ----
 	gui.setup("Sound Settings");
+	gui.setDefaultWidth(230); //Why does this only change the width of the three other panels???
 	
 	gui.add(m_autoPlayOn.setup("Autoplay", true));
 	gui.add(m_samplePan.set("Pan",0, -1, 1));
@@ -248,6 +250,7 @@ void ofApp::WriteHelpText()
 {
 	auto screenHeight = ofGetHeight();
 	
+	ofDrawBitmapString("Play Samples with '1'-'8'", m_helpX, screenHeight - m_helpYbottomOffset - 200);
 	ofDrawBitmapString("Toggle Autoplay with 'a'", m_helpX, screenHeight - m_helpYbottomOffset - 160);
 	if(m_autoPlayOn)
 	{
