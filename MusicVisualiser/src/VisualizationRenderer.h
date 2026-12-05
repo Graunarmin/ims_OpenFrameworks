@@ -17,10 +17,10 @@ public:
 	
 	virtual void setup(std::string name, float &mainGuiHeight);
 	virtual void draw();
+	virtual void Reset();
 	
 	ofParameterGroup parameters;
 	ofParameter<int> bandsToGet;
 	
-	virtual void Reset();
-	
+	ofxButton ResetButton;
 };

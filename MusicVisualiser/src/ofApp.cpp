@@ -64,12 +64,13 @@ void ofApp::setup()
 	visuStylesDropdown -> add(0, "Spectrum Wheel");
 	visuStylesDropdown -> add(1, "Sine Wave – Radius");
 	visuStylesDropdown -> add(2, "Sine Wave – Color");
+	visuStylesDropdown -> add(3, "Sine Wave - Amplitude");
 	gui.add(visuStylesDropdown.get());
 	visuStylesDropdown -> setSelectedValueByIndex(m_visualizationIndex, false);
 	
 	gui.add(ResetButton.setup("Reset"));
 	
-	// TODO: Add Listeners to other parameters so we can notify TouchOSC
+	// gui events
 	m_autoPlayOn.addListener(this, &ofApp::NotifyOscOnAutoplayChange);
 	m_samplePan.addListener(this, &ofApp::NotifyOscOnPanChange);
 	m_sampleSpeed.addListener(this, &ofApp::NotifyOscOnSpeedChange);
@@ -99,6 +100,13 @@ void ofApp::setup()
 	sineColorPanel.add(rendererColor.parameters);
 	sineColorPanel.add(rendererColor.ResetButton.setup("Reset"));
 	rendererColor.ResetButton.addListener(this, &ofApp::OnSineColorReset);
+	
+	rendererAmplitude = SineAmplitudeRenderer();
+	rendererAmplitude.setup("Sine Wave - Amplitude", guiHeight);
+	sineAmplitudePanel.setup("Visualization Settings", "settings.xml", 10, guiHeight + 20);
+	sineAmplitudePanel.add(rendererAmplitude.parameters);
+	sineAmplitudePanel.add(rendererAmplitude.ResetButton.setup("Reset"));
+	rendererAmplitude.ResetButton.addListener(this, &ofApp::OnSineAmplitudeReset);
 
 }
 
@@ -155,6 +163,14 @@ void ofApp::draw()
 			sineColorPanel.draw();
 		}
 	}
+	else if (m_visualizationIndex == 3)
+	{
+		rendererAmplitude.draw();
+		if(m_showGui)
+		{
+			sineAmplitudePanel.draw();
+		}
+	}
 	else
 	{
 		rendererWheel.draw();
@@ -186,6 +202,7 @@ void ofApp::exit()
 	rendererWheel.ResetButton.removeListener(this, &ofApp::OnWheelReset);
 	rendererRadius.ResetButton.removeListener(this, &ofApp::OnSineRadiusReset);
 	rendererColor.ResetButton.removeListener(this, &ofApp::OnSineColorReset);
+	rendererAmplitude.ResetButton.removeListener(this, &ofApp::OnSineAmplitudeReset);
 	
 	std::cout << "Exiting Application" << std::endl;
 }
@@ -337,7 +354,7 @@ void ofApp::NotifyOscOnPanChange(float &newPan)
 void ofApp::UpdateVisuStyleTo(int &index)
 {
 	m_visualizationIndex = index;
-	if(index == 1 || index == 2){
+	if(index == 1 || index == 2 || index == 3){
 		ofSetBackgroundAuto(true);
 	}
 	else
@@ -388,6 +405,11 @@ void ofApp::OnSineRadiusReset()
 void ofApp::OnSineColorReset()
 {
 	rendererColor.Reset();
+}
+
+void ofApp::OnSineAmplitudeReset()
+{
+	rendererAmplitude.Reset();
 }
 
 

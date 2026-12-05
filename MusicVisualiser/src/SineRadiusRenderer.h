@@ -8,17 +8,17 @@
 #pragma once
 
 #include "ofMain.h"
-#include "SineColorRenderer.h"
+#include "SineRibbonsVisualization.h"
 
-class SineRadiusRenderer : public SineColorRenderer
+class SineRadiusRenderer : public SineRibbonsVisualization
 {
-public:
-	SineRadiusRenderer();
-	void setup(std::string name, float &mainGuiHeight) override;
-	void draw() override;
+	public:
+		SineRadiusRenderer();
+		void setup(std::string name, float &mainGuiHeight) override;
+		void Reset() override;
+		
+		ofParameter<float> radiusModifier;
 	
-	ofParameter<float> radiusModifier;
-	ofxButton ResetButton;
-	
-	void Reset() override;
+	protected:
+		void Render(float time, float spectrumValue, int screenHeight, int circlesPerBand, int bandCounter, int shiftedRibbon, int currentCircle) override;
 };

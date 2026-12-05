@@ -14,6 +14,8 @@
 		1E9FD88930B0CE5C00CD1066 /* WheelRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E9FD88830B0CE5A00CD1066 /* WheelRenderer.cpp */; };
 		1E9FD88C30B0D25800CD1066 /* SineColorRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E9FD88B30B0D25700CD1066 /* SineColorRenderer.cpp */; };
 		1E9FD88F30B0D8E300CD1066 /* SineRadiusRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1E9FD88E30B0D8E200CD1066 /* SineRadiusRenderer.cpp */; };
+		1EF93F8830C48B9D0090D09E /* SineAmplitudeRenderer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1EF93F8730C48B9C0090D09E /* SineAmplitudeRenderer.cpp */; };
+		1EF93F8B30C495DB0090D09E /* SineRibbonsVisualization.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1EF93F8A30C495DA0090D09E /* SineRibbonsVisualization.cpp */; };
 		"22363D0C-ACC5-459A-B66C-F7652E56EE1E" /* OscTypes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = "FB534BD1-618D-4341-A312-B2F469606872" /* OscTypes.cpp */; };
 		"2E2DBD2D-54DC-48AC-AB7B-EBF00CDA8E92" /* ofxPanel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = "DD452865-A031-4ECD-808E-CDC2FDF1CC6D" /* ofxPanel.cpp */; };
 		"4BC67639-9D19-41C3-BC12-741572C0049F" /* ofxToggle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = "B9D25B91-5842-48AE-8320-B62B38A48AA9" /* ofxToggle.cpp */; };
@@ -79,6 +81,10 @@
 		1E9FD88B30B0D25700CD1066 /* SineColorRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SineColorRenderer.cpp; sourceTree = "<group>"; };
 		1E9FD88D30B0D8D700CD1066 /* SineRadiusRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SineRadiusRenderer.h; sourceTree = "<group>"; };
 		1E9FD88E30B0D8E200CD1066 /* SineRadiusRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SineRadiusRenderer.cpp; sourceTree = "<group>"; };
+		1EF93F8630C48B900090D09E /* SineAmplitudeRenderer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SineAmplitudeRenderer.h; sourceTree = "<group>"; };
+		1EF93F8730C48B9C0090D09E /* SineAmplitudeRenderer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SineAmplitudeRenderer.cpp; sourceTree = "<group>"; };
+		1EF93F8930C4949E0090D09E /* SineRibbonsVisualization.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SineRibbonsVisualization.h; sourceTree = "<group>"; };
+		1EF93F8A30C495DA0090D09E /* SineRibbonsVisualization.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SineRibbonsVisualization.cpp; sourceTree = "<group>"; };
 		"2C354E49-78A7-4E36-8D8F-A7DDCC136334" /* ofxColorPicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = ofxColorPicker.h; sourceTree = "<group>"; };
 		"2EF1FA20-A954-4FBE-B824-3AAF874DE485" /* ofxDropdown.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ofxDropdown.cpp; sourceTree = "<group>"; };
 		"2FBE8790-9349-4A6E-A9D5-93FBD2DCA255" /* TimerListener.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.h; path = TimerListener.h; sourceTree = "<group>"; };
@@ -331,6 +337,10 @@
 		E4B69E1C0A3A1BDC003C02F2 /* src */ = {
 			isa = PBXGroup;
 			children = (
+				1EF93F8A30C495DA0090D09E /* SineRibbonsVisualization.cpp */,
+				1EF93F8930C4949E0090D09E /* SineRibbonsVisualization.h */,
+				1EF93F8730C48B9C0090D09E /* SineAmplitudeRenderer.cpp */,
+				1EF93F8630C48B900090D09E /* SineAmplitudeRenderer.h */,
 				1E9FD88E30B0D8E200CD1066 /* SineRadiusRenderer.cpp */,
 				1E9FD88D30B0D8D700CD1066 /* SineRadiusRenderer.h */,
 				1E9FD88B30B0D25700CD1066 /* SineColorRenderer.cpp */,
@@ -378,7 +388,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1540;
+				LastUpgradeCheck = 2720;
 			};
 			buildConfigurationList = E4B69B4D0A3A1720003C02F2 /* Build configuration list for PBXProject "MusicVisualiser" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -462,6 +472,7 @@
 				"6019BA4F-4FF5-4268-9266-C20CA3BA8D2A" /* NetworkingUtils.cpp in Sources */,
 				"AA85A8C5-4D5B-4AE8-828D-D37FAB507663" /* UdpSocket.cpp in Sources */,
 				"9C069FB6-4CD1-4732-A9F7-B640CC342727" /* OscOutboundPacketStream.cpp in Sources */,
+				1EF93F8830C48B9D0090D09E /* SineAmplitudeRenderer.cpp in Sources */,
 				1E9FD88630B0CA5400CD1066 /* VisualizationRenderer.cpp in Sources */,
 				"D4F1C27C-F654-4FB7-B952-05E037934465" /* OscPrintReceivedElements.cpp in Sources */,
 				"6DD036FD-DC0E-4773-99EF-AD887D519C96" /* OscReceivedElements.cpp in Sources */,
@@ -469,6 +480,7 @@
 				1E9FD88930B0CE5C00CD1066 /* WheelRenderer.cpp in Sources */,
 				"9D923491-053E-4043-B49D-639AFD5CD133" /* ofxOscBundle.cpp in Sources */,
 				"D8FC2E12-44C7-4FA6-90C9-B950169A017A" /* ofxOscMessage.cpp in Sources */,
+				1EF93F8B30C495DB0090D09E /* SineRibbonsVisualization.cpp in Sources */,
 				"C1C45840-D5AA-4FEB-B087-994806572E3D" /* ofxOscParameterSync.cpp in Sources */,
 				"A507B68C-6D76-4775-B806-41B08B3296E1" /* ofxOscReceiver.cpp in Sources */,
 				"AF4C3F7A-D4FF-41A3-89D0-F05AE40A5FC9" /* ofxOscSender.cpp in Sources */,
@@ -491,7 +503,9 @@
 					"$(OF_CORE_HEADERS)",
 					src,
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				OTHER_CPLUSPLUSFLAGS = "-D__MACOSX_CORE__";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Debug;
 		};
@@ -507,7 +521,9 @@
 					"$(OF_CORE_HEADERS)",
 					src,
 				);
+				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				OTHER_CPLUSPLUSFLAGS = "-D__MACOSX_CORE__";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Release;
 		};

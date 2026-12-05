@@ -13,8 +13,10 @@ Sources:
 #include "RemoteControl.h"
 #include "VisualizationRenderer.h"
 #include "WheelRenderer.h"
+#include "SineRibbonsVisualization.h"
 #include "SineColorRenderer.h"
 #include "SineRadiusRenderer.h"
+#include "SineAmplitudeRenderer.h"
 
 class ofApp : public ofBaseApp{
 
@@ -98,6 +100,7 @@ class ofApp : public ofBaseApp{
 		void OnWheelReset();
 		void OnSineColorReset();
 		void OnSineRadiusReset();
+		void OnSineAmplitudeReset();
 	
 			
 		float m_currentTime;
@@ -122,6 +125,7 @@ class ofApp : public ofBaseApp{
 		ofxPanel wheelPanel;
 		ofxPanel sineRadiusPanel;
 		ofxPanel sineColorPanel;
+		ofxPanel sineAmplitudePanel;
 		ofParameterGroup parameters;
 		std::unique_ptr<ofxIntDropdown> visuStylesDropdown;
 		ofxButton ResetButton;
@@ -130,6 +134,7 @@ class ofApp : public ofBaseApp{
 		WheelRenderer rendererWheel;
 		SineRadiusRenderer rendererRadius;
 		SineColorRenderer rendererColor;
+		SineAmplitudeRenderer rendererAmplitude;
 	
 		int m_progressX;
 		int m_helpX;

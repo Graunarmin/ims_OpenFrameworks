@@ -8,24 +8,19 @@
 #pragma once
 
 #include "ofMain.h"
-#include "VisualizationRenderer.h"
+#include "SineRibbonsVisualization.h"
 
-class SineColorRenderer : public VisualizationRenderer
+class SineColorRenderer : public SineRibbonsVisualization
 {
 	public:
 		SineColorRenderer();
 		void setup(std::string name, float &mainGuiHeight) override;
-		void draw() override;
+		void Reset() override;
 		
-		ofParameter<int> numberOfRibbons;
-		ofParameter<int> ribbonStart;
-		ofParameter<float> distance;
-		ofParameter<float> amplitude;
-		ofParameter<float> colorModifierRed;
-		ofParameter<float> colorModifierBlue;
-		ofParameter<float> colorModifierGreen;
+		ofParameter<float> redModifier;
+		ofParameter<float> greenModifier;
+		ofParameter<float> blueModifier;
 		
-		ofxButton ResetButton;
-	
-	void Reset() override;
+	protected:
+		void Render(float time, float spectrumValue, int screenHeight, int circlesPerBand, int bandCounter, int shiftedRibbon, int currentCircle) override;
 };

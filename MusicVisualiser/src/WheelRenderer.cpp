@@ -15,7 +15,6 @@ void WheelRenderer::setup(std::string name, float &mainGuiHeight)
 
 	parameters.add(barWidth.set("Bar width", 40, 1, 100));
 	parameters.add(barLength.set("Bar length", 400, 50, 1000));
-	
 }
 
 void WheelRenderer::draw()

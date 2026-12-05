@@ -7,19 +7,15 @@
 
 #include "VisualizationRenderer.h"
 
-VisualizationRenderer::VisualizationRenderer()
-{
-	
-}
+VisualizationRenderer::VisualizationRenderer(){}
 
 void VisualizationRenderer::setup(std::string name, float &mainGuiHeight)
 {
 	parameters.setName(name);
-	parameters.add(bandsToGet.set("Bands to get", 512, 8, 512));
-	
+	parameters.add(bandsToGet.set("Spectrum Bands", 512, 8, 512));
 }
 
-void VisualizationRenderer::draw(){ }
+void VisualizationRenderer::draw(){}
 
 void VisualizationRenderer::Reset()
 {

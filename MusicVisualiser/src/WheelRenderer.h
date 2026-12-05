@@ -15,13 +15,9 @@ class WheelRenderer : public VisualizationRenderer
 	public:
 		WheelRenderer();
 		void setup(std::string name, float &mainGuiHeight) override;
-		
 		void draw() override;
+		void Reset() override;
 		
 		ofParameter<int> barWidth;
 		ofParameter<int> barLength;
-	
-		ofxButton ResetButton;
-	
-	void Reset() override;
 };

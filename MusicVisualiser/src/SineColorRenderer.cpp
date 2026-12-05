@@ -10,60 +10,38 @@ SineColorRenderer::SineColorRenderer(){}
 
 void SineColorRenderer::setup(std::string name, float &mainGuiHeight)
 {
-	VisualizationRenderer::setup(name, mainGuiHeight);
+	lerpDefault = false;
+	numberOfRibbonsDefault = 3;
+	distanceDefault = 150;
+	amplitudeDefault = 80;
+	indexShiftDefault = 6;
+	colorModifierDefault = 0.001;
 	
-	parameters.add(numberOfRibbons.set("Ribbons", 3, 1, 15));
-	parameters.add(ribbonStart.set("Start at", -1, -15, 0));
-	parameters.add(distance.set("Distance", 100, 0, 500));
-	parameters.add(amplitude.set("Amplitude", 100, 1, 400));
-	parameters.add(colorModifierRed.set("Red Modifier", 1, 0.001, 2));
-	parameters.add(colorModifierBlue.set("Blue Modifier", 1, 0.001, 2));
-	parameters.add(colorModifierGreen.set("Green Modifier", 1, 0.001, 2));
+	SineRibbonsVisualization::setup(name, mainGuiHeight);
+	
+	parameters.add(redModifier.set("Red Modifier", 1, 0.001, 2));
+	parameters.add(blueModifier.set("Blue Modifier", 1, 0.001, 2));
+	parameters.add(greenModifier.set("Green Modifier", 1, 0.001, 2));
 	
 }
 
-void SineColorRenderer::draw()
+void SineColorRenderer::Render(float time, float spectrumValue, int screenHeight, int circlesPerBand, int bandCounter, int shiftedRibbon, int currentCircle)
 {
-	float time = ofGetElapsedTimef();
-	auto val = ofSoundGetSpectrum(bandsToGet);
-	auto screenHeight = ofGetHeight();
+	ofSetColor(127 + 127 * sin(bandCounter * (spectrumValue * redModifier + colorModifier + 0.01) + time),
+			   127 + 127 * sin(bandCounter * (spectrumValue * blueModifier + colorModifier + 0.011) + time),
+			   127 + 127 * sin(bandCounter * (spectrumValue * greenModifier + colorModifier + 0.012) + time));
 	
-	int circlesPerBand = glm::ceil(screenHeight/bandsToGet) + 1;
-	
-	int bandCounter = 0;
-	
-	for(int ribbon = ribbonStart; ribbon < (numberOfRibbons + ribbonStart); ribbon++)
-	{
-		for(int p = 0; p < screenHeight; p += circlesPerBand)
-		{
-			//shifting the index so the lower frequencys are not cut off at the top but are rather starting around 1/4 of the screen height (from the top down)
-			auto shiftedIndex = (bandCounter - bandsToGet/4) % bandsToGet;
-			
-			for (int i = 0; i < circlesPerBand; i++)
-			{
-				ofSetColor(127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierRed + 0.01) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierBlue + 0.011) + time),
-						   127 + 127 * sin(bandCounter * (val[shiftedIndex] * colorModifierGreen + 0.012) + time));
-				
-				ofDrawCircle(ofGetWidth()/2 + amplitude * ribbon * sin((p + i) * 0.01 + time) + ribbon * distance,
-							 (p + i),
-							 50 + 30 * sin((p + i) * 0.005 + time + ribbon));
-				
-			}
-			bandCounter += 1;
-		}
-	}
+	ofDrawCircle(ofGetWidth()/2 + distance * shiftedRibbon + amplitude * shiftedRibbon * sin(currentCircle * 0.01 + time),
+				 currentCircle,
+				 50 + 20 * sin(currentCircle * 0.005 + time + shiftedRibbon));
 }
 
 void SineColorRenderer::Reset()
 {
-	VisualizationRenderer::Reset();
+	SineRibbonsVisualization::Reset();
 	
-	numberOfRibbons = 3;
-	ribbonStart = -1;
-	distance = 100;
-	amplitude = 100;
-	colorModifierRed = 1;
-	colorModifierBlue = 1;
-	colorModifierGreen = 1;
+	redModifier = 1;
+	blueModifier = 1;
+	greenModifier = 1;
+	colorModifier = colorModifierDefault;
 }
